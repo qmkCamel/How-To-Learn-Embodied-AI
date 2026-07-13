@@ -4,6 +4,12 @@
 >
 > 硬件价格基线：2026-07-12。价格仅用于制定预算，实际采购前应复核国内渠道、套装内容、税费和售后条件。
 
+<p align="center">
+  <img src="assets/images/so101-workbench.webp" alt="SO-101 主从机械臂真实桌面实验台" width="720">
+</p>
+
+<p align="center"><em>一套真实的主从机械臂实验台：本体、固定装置、控制电脑、线缆和任务区共同构成实机闭环。</em></p>
+
 ## 1. 学习目标与基本判断
 
 具身智能不是简单地给人形机器人接入一个大模型，而是让智能体在物理世界中形成完整闭环：
@@ -96,6 +102,12 @@
 - 仿真、域随机化和 Sim-to-Real。
 - 成功率、任务耗时、恢复率和安全违规率。
 
+<p align="center">
+  <img src="assets/images/lerobot-multiview-task.webp" alt="LeRobot 真实任务中的正面和俯视双相机画面" width="520">
+</p>
+
+<p align="center"><em>同一任务的正面与俯视画面。机器人数据不仅是动作序列，还包括需要严格同步的多路视觉观测。</em></p>
+
 机器人数据昂贵、实验复现困难，数据和评测基础设施经常比更换模型更能提升研发效率。
 
 ### 3.6 机器人软件系统
@@ -160,6 +172,12 @@
 - 训练 ACT 或 Diffusion Policy。
 - 比较不同数据量、相机视角和光照条件下的成功率。
 
+<p align="center">
+  <img src="assets/images/so101-calibration.webp" alt="SO-101 Follower 机械臂真实标定过程" width="720">
+</p>
+
+<p align="center"><em>SO-101 实机标定：需要人工将各关节移动到完整行程，并在终端中确认关节状态。</em></p>
+
 ### 第 5 个月：数据与部署闭环
 
 - 实现数据集版本管理、回放、失败分类和自动评测。
@@ -202,6 +220,17 @@
 
 不包括电脑，第一阶段总预算约 **¥3,500-5,500**。
 
+<table>
+  <tr>
+    <td align="center"><img src="assets/images/so101-follower.webp" alt="SO-101 Follower 机械臂实物" width="100%"></td>
+    <td align="center"><img src="assets/images/so101-leader.webp" alt="SO-101 Leader 机械臂实物" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Follower</strong>：执行任务并输出关节状态</td>
+    <td align="center"><strong>Leader</strong>：由人直接操作并产生示教动作</td>
+  </tr>
+</table>
+
 ### 7.1 为什么选择 SO-ARM101 Pro
 
 - 一套主臂和从臂可以直接遥操作，较容易采集稳定示范轨迹。
@@ -226,6 +255,12 @@
 
 部分官方商品只包含电机、适配板和线缆，不包含 3D 打印结构件、相机或 AC 电源。不能仅凭商品名判断内容，错误电压的电源也不能混用。
 
+<p align="center">
+  <img src="assets/images/so101-motor-setup.webp" alt="SO-101 控制板、电机和线缆设置过程" width="720">
+</p>
+
+<p align="center"><em>电机初始化时需要逐个连接控制板。真实装机中，电机型号、电压、ID、线序和供电必须逐项核对。</em></p>
+
 ### 7.3 RGB 相机的选购要求
 
 - 1080p、30fps。
@@ -234,6 +269,19 @@
 - 带标准 1/4 英寸支架孔。
 
 建议一路放在正面或斜上方，观察机械臂、目标和容器；另一路放在侧面或夹爪附近，观察遮挡和接触状态。相机位置和照明应固定。
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/images/overhead-camera-setup.webp" alt="机械臂上方固定相机的真实安装示例" width="100%"></td>
+    <td align="center"><img src="assets/images/wrist-camera-mount.webp" alt="SO-101 夹爪附近 UVC 相机的真实安装示例" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>外部固定视角</strong>：覆盖任务区和机械臂整体</td>
+    <td align="center"><strong>夹爪附近视角</strong>：观察遮挡、接触和抓取状态</td>
+  </tr>
+</table>
+
+上图用于说明两类真实安装方式，并不要求照搬结构。第一阶段优先保证相机固定、画面稳定和任务区完整可见，再考虑腕部相机或定制支架。
 
 ## 8. 训练电脑
 
@@ -284,6 +332,12 @@ Jetson 是部署机，不是训练机。8GB 内存限制明显，不能替代桌
 - 网络通信和视频传输。
 - 移动操作与长任务。
 - 移动平台上的供电、延迟和安全问题。
+
+<p align="center">
+  <img src="assets/images/lekiwi-mobile-manipulator.webp" alt="LeKiwi 移动操作机器人执行桌面任务" width="640">
+</p>
+
+<p align="center"><em>LeKiwi 实物：在桌面机械臂闭环成熟后，再把操作能力扩展到移动底盘。</em></p>
 
 ### 9.4 移动导航：RPLIDAR C1
 
@@ -341,3 +395,7 @@ Jetson 是部署机，不是训练机。8GB 内存限制明显，不能替代桌
 - [NVIDIA Jetson Orin Nano Super](https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/)
 - [NVIDIA RTX 5060 Ti](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/)
 - [RPLIDAR C1](https://www.slamtec.com/en/c1/)
+
+### 图片与授权
+
+本文使用的实拍图片均保存在仓库中，具体来源、许可证和处理方式见 [图片来源与授权说明](ATTRIBUTIONS.md)。
